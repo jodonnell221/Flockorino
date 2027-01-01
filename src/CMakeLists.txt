@@ -438,6 +438,9 @@ set(SOURCE_FILES
         providers/NetworkConfigurationProvider.cpp
         providers/NetworkConfigurationProvider.hpp
 
+        providers/adaptcards/CardCatalog.cpp
+        providers/adaptcards/CardCatalog.hpp
+
         providers/badgehq/BadgeHQBadges.cpp
         providers/badgehq/BadgeHQBadges.hpp
 

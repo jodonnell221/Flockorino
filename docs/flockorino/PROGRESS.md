@@ -6,7 +6,7 @@ Base: EEVA-inc/Moltorino `5af39aa5` (tag `flockorino-baseline`). `chatterino7` s
 ## Stages
 - [x] 1 Analysis and plan (approved)
 - [x] 2 Git and branding
-- [ ] 3 Card catalog
+- [x] 3 Card catalog
 - [ ] 4 Detection and name matching
 - [ ] 5 Artwork loading and caching
 - [ ] 6 Expandable preview UI
@@ -35,3 +35,8 @@ Base: EEVA-inc/Moltorino `5af39aa5` (tag `flockorino-baseline`). `chatterino7` s
 - Settings import prompt is untested with a real profile.
 - Real PotatBotat messages are needed before Stage 4.
 - New tests should go in their own target, since upstream's test binary does not build as it is.
+
+## Card catalog
+- `resources/adaptcards/catalog.json`: 426 cards. Add more with `tools/flockorino/import_cards.py --user NAME`.
+- Incomplete: some checklist cards (e.g. Chug Jug) are not in it yet and rely on the collection-page lookup (Stage 5).
+- Tests: `ninja flockorino-adaptcards-test` (6 pass).

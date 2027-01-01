@@ -446,6 +446,7 @@ endif()
 if(BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
+    add_subdirectory(tests/adaptcards)
 endif()
 
 if(BUILD_BENCHMARKS)
