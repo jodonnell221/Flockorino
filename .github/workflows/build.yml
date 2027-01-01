@@ -135,8 +135,6 @@ jobs:
       matrix:
         include:
           # Windows
-          # windows-2022: the conan libwebm package does not build with the
-          # newer compiler on windows-latest.
           - os: windows-2022
             qt-version: 6.9.3
             force-lto: true
@@ -242,6 +240,7 @@ jobs:
           cd build
           conan install .. \
               -s build_type=RelWithDebInfo \
+              -s "libwebm/*:compiler.cppstd=17" \
               -c tools.cmake.cmaketoolchain:generator="Ninja" \
               -b missing \
               -c tools.build:jobs=4 \
