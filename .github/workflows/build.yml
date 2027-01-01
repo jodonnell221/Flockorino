@@ -239,7 +239,11 @@ jobs:
       # conan tool package.
       - name: Install yasm (Windows x64)
         if: startsWith(matrix.os, 'windows') && env.C2_ARCH != 'arm'
-        run: choco install yasm -y --no-progress
+        shell: bash
+        run: |
+          choco install yasm -y --no-progress
+          # MSBuild drops the Chocolatey PATH entry but keeps the compiler's.
+          cp /c/ProgramData/chocolatey/lib/yasm/tools/yasm.exe "$(dirname "$(command -v cl)")/"
 
       - name: Install dependencies (Windows)
         if: startsWith(matrix.os, 'windows')
