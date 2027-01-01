@@ -248,6 +248,9 @@ jobs:
       - name: Install dependencies (Windows)
         if: startsWith(matrix.os, 'windows')
         run: |
+          # The runner's Python puts its own directory here, which keeps ffmpeg
+          # from finding the Conan packages' .pc files.
+          unset PKG_CONFIG_PATH
           mkdir build
           cd build
           conan install .. \
