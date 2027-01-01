@@ -19,11 +19,12 @@ def shot(name):
     return image.convert("RGB")
 
 def arrows(image):
-    """Centres of the collapsed arrows, which are drawn in the link colour."""
+    """Centres of the collapsed arrows: orange, and dimmed in chat history."""
     px = image.load()
-    todo = {(x, y) for x in range(image.width) for y in range(90, image.height)
-            if all(abs(a - b) < 8 for a, b in zip(px[x, y], (242, 156, 65)))}
-    found = []
+    todo = {(x, y) for x in range(image.width) for y in range(145, 635)
+            if px[x, y][0] > 60 and px[x, y][0] - px[x, y][1] > 11
+            and px[x, y][1] - px[x, y][2] > 11}
+    every, found = set(todo), []
     while todo:
         stack, blob = [todo.pop()], []
         while stack:
@@ -35,7 +36,9 @@ def arrows(image):
                     stack.append(n)
         w = max(x for x, _ in blob) - min(x for x, _ in blob) + 1
         h = max(y for _, y in blob) - min(y for _, y in blob) + 1
-        if 4 <= w <= 14 and 6 <= h <= 16 and h > w and len(blob) > 20:
+        if 5 <= w <= 10 and 7 <= h <= 13 and 24 < len(blob) < 80 and not any(
+                # text in the same colour has neighbours, an arrow stands alone
+                (x + d, y) in every for x, y in blob for d in range(-16, 17) if (x + d, y) not in blob):
             found.append((sum(x for x, _ in blob) // len(blob), sum(y for _, y in blob) // len(blob)))
     return sorted(found, key=lambda p: p[1])
 
@@ -56,8 +59,10 @@ watch(40)
 image = shot("start")
 found = arrows(image)
 print("ARROWS", found)
-if found:
-    pyautogui.click(*found[-1]); watch(15); shot("open")
+for name in ("open1", "open2"):
+    if not found: break
+    pyautogui.click(*found[-1]); pyautogui.moveTo(1010, 400); watch(8)
+    found = arrows(shot(name)); print("ARROWS", found)
 print("ALIVE", app.poll() is None, "exit", app.poll())
 print("CHILDREN", sorted(children))
 dns = subprocess.run(["powershell", "-c", "Get-DnsClientCache | ForEach-Object { $_.Entry + ' ' + $_.Data }"],
