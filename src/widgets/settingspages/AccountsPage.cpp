@@ -66,7 +66,7 @@ AccountsPage::AccountsPage()
         cleanupWarning->setText(
             QStringLiteral(
                 "<b>YouTube credential cleanup needs attention.</b> "
-                "The account is disconnected, but Moltorino could not finish "
+                "The account is disconnected, but Flockorino could not finish "
                 "revoking or removing its Google credential. Any token kept "
                 "for a retry remains saved locally. Follow the detail below, or "
                 "remove Moltorino from "

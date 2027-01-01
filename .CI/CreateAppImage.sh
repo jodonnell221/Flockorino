@@ -7,9 +7,9 @@ set -x
 
 _QT_DIR=""
 
-if [ -f ./bin/Moltorino7 ] && [ -x ./bin/Moltorino7 ]; then
-    app_binary="./bin/Moltorino7"
-    app_executable="Moltorino7"
+if [ -f ./bin/Flockorino ] && [ -x ./bin/Flockorino ]; then
+    app_binary="./bin/Flockorino"
+    app_executable="Flockorino"
 elif [ -f ./bin/chatterino ] && [ -x ./bin/chatterino ]; then
     app_binary="./bin/chatterino"
     app_executable="chatterino"

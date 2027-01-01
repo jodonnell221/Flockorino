@@ -17,6 +17,13 @@ class Paths
 {
 public:
     Paths();
+
+    /// Flockorino keeps its own data folder next to the platform's app data.
+    static QString flockorinoRootDirectory();
+    /// The folder Moltorino and Chatterino use.
+    static QString legacyRootDirectory();
+    /// Copies Settings and Themes from the legacy folder into Flockorino's.
+    static bool importLegacyData(const QString &from, const QString &to);
     explicit Paths(const Modes &modes);
 
     QString rootAppDataDirectory;

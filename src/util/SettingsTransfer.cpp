@@ -789,10 +789,10 @@ const QVector<Category> &categories()
         {QStringLiteral("lists"), QStringLiteral("Filters and personal lists"),
          QStringLiteral("Filters, ignores, nicknames, and muted channels")},
         {QStringLiteral("moltorino-general"),
-         QStringLiteral("Moltorino General"),
-         QStringLiteral("General Moltorino features")},
+         QStringLiteral("Flockorino General"),
+         QStringLiteral("General Flockorino features")},
         {QStringLiteral("moltorino-moderation"),
-         QStringLiteral("Moltorino Moderation"),
+         QStringLiteral("Flockorino Moderation"),
          QStringLiteral("Moderator tools, repeated messages, nukes, and logs")},
         {QStringLiteral("personal"), QStringLiteral("User notes and colors"),
          QStringLiteral("Personal notes and custom user colors")},
@@ -1145,7 +1145,7 @@ ExpectedStr<QJsonObject> parseBundle(const QByteArray &contents)
     if (!value || !value->isObject())
     {
         return makeUnexpected(
-            value ? QStringLiteral("This is not a Moltorino settings file.")
+            value ? QStringLiteral("This is not a Flockorino settings file.")
                   : value.error());
     }
     const auto root = value->toObject();
@@ -1460,7 +1460,7 @@ ExpectedStr<void> stageRecoveryFiles(const QString &settingsDirectory,
              !sourceInfo.fileName().startsWith(rescuePrefix)))
         {
             return makeUnexpected(QStringLiteral(
-                "That file is not a Moltorino backup or rescue copy."));
+                "That file is not a Flockorino backup or rescue copy."));
         }
         auto contents = readFile(file.sourcePath);
         if (!contents)
@@ -1620,8 +1620,8 @@ bool applyPendingRestore(const QString &settingsDirectory,
         QFileInfo::exists(manifestPath) && !QFile::remove(manifestPath))
     {
         return fail(QStringLiteral(
-            "The settings were restored, but Moltorino couldn't mark the "
-            "restore as complete. Close Moltorino and try again before "
+            "The settings were restored, but Flockorino couldn't mark the "
+            "restore as complete. Close Flockorino and try again before "
             "changing any settings."));
     }
 

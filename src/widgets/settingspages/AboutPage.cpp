@@ -64,8 +64,9 @@ AboutPage::AboutPage()
 
             QString buildString = version.fullVersion();
             buildString +=
-                " (<a href=\"https://www.twitch.tv/moltobenne_\">MoltoBenne's "
-                "version</a>)";
+                ", based on <a href=\"https://github.com/EEVA-inc/Moltorino\">"
+                "Moltorino</a> by <a href=\"https://www.twitch.tv/moltobenne_\">"
+                "MoltoBenne</a>";
             buildString += " built with " % version.buildTags().join(", ");
 
             QString string = buildString % "<br>" % version.runningString();

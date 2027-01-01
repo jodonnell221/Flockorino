@@ -4003,8 +4003,8 @@ void UserInfoPopup::refreshUsercardActionPlacements()
                                                                  : "Hide");
     this->ui_.hideActionLabel->setToolTip(
         this->targetLocallyHidden_
-            ? QStringLiteral("Show this user in Moltorino")
-            : QStringLiteral("Hide this user in Moltorino"));
+            ? QStringLiteral("Show this user in Flockorino")
+            : QStringLiteral("Hide this user in Flockorino"));
 
     this->ui_.ignoreHighlightsActionLabel->setVisible(
         localActionAvailable &&
@@ -7578,11 +7578,11 @@ std::unique_ptr<QMenu> UserInfoPopup::createUserActionsMenu()
     {
         if (inMenu(getSettings()->usercardHideActionPlacement))
         {
-            auto *hide = menu->addAction("Hide user in &Moltorino");
+            auto *hide = menu->addAction("Hide user in &Flockorino");
             hide->setCheckable(true);
             hide->setChecked(this->targetLocallyHidden_);
             hide->setToolTip("Hide this user and conversations involving them "
-                             "in Moltorino.");
+                             "in Flockorino.");
             menu->setToolTipsVisible(true);
             QObject::connect(hide, &QAction::triggered, this,
                              this->actionForCurrentTarget([this, hide] {
@@ -8658,7 +8658,7 @@ void UserInfoPopup::TimeoutWidget::refreshActionTooltips()
         if (action.target == "unban" && !this->unbanEnabled_)
         {
             lines.push_back(
-                "Only bans made during this Moltorino session can be "
+                "Only bans made during this Flockorino session can be "
                 "undone here.");
         }
         action.widget->setToolTip(lines.join('\n'));

@@ -39,7 +39,7 @@ using namespace chatterino;
 QString formatName(const QString &provider, const QString &name)
 {
     assert(!provider.contains(":"));
-    return u"chatterino:" % provider % u':' % name;
+    return u"flockorino:" % provider % u':' % name;
 }
 
 bool useKeyring()
@@ -137,7 +137,7 @@ void runNextJob()
         std::visit(
             variant::Overloaded{
                 [](const SetJob &set) {
-                    auto *job = new QKeychain::WritePasswordJob("chatterino");
+                    auto *job = new QKeychain::WritePasswordJob("flockorino");
                     job->setAutoDelete(true);
                     job->setKey(set.name);
                     job->setTextData(set.credential);
@@ -148,7 +148,7 @@ void runNextJob()
                     job->start();
                 },
                 [](const EraseJob &erase) {
-                    auto *job = new QKeychain::DeletePasswordJob("chatterino");
+                    auto *job = new QKeychain::DeletePasswordJob("flockorino");
                     job->setAutoDelete(true);
                     job->setKey(erase.name);
                     QObject::connect(job, &QKeychain::Job::finished,
@@ -198,7 +198,7 @@ void Credentials::get(const QString &provider, const QString &name_,
     {
 #ifndef NO_QTKEYCHAIN
 
-        auto *job = new QKeychain::ReadPasswordJob("chatterino");
+        auto *job = new QKeychain::ReadPasswordJob("flockorino");
         job->setAutoDelete(true);
         job->setKey(name);
         QObject::connect(

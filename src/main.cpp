@@ -29,6 +29,7 @@
 #include <QCommandLineParser>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QFileInfo>
 #include <QMessageBox>
 #include <QSaveFile>
 #include <QSslSocket>
@@ -127,7 +128,7 @@ int main(int argc, char **argv)
     QCoreApplication::setOrganizationDomain("chatterino.com");
 #if defined(Q_OS_LINUX) || defined(Q_OS_FREEBSD)
 
-    QGuiApplication::setDesktopFileName("com.moltobenne.moltorino");
+    QGuiApplication::setDesktopFileName("io.github.jodonnell221.flockorino");
 #endif
 #ifdef Q_OS_WIN
     SetCurrentProcessExplicitAppUserModelID(
@@ -135,6 +136,29 @@ int main(int argc, char **argv)
 #endif
 
     const Modes modes;
+
+    // First normal launch only: offer to bring over existing settings. Launches
+    // with arguments (such as the browser extension host) are never prompted.
+    if (argc == 1 && !modes.isPortable)
+    {
+        const auto target = Paths::flockorinoRootDirectory();
+        const auto legacy = Paths::legacyRootDirectory();
+        if (!target.isEmpty() && !QFileInfo::exists(target) &&
+            QFileInfo::exists(legacy + "/Settings/settings.json") &&
+            QMessageBox::question(
+                nullptr, QStringLiteral("Flockorino"),
+                QStringLiteral(
+                    "Copy your existing Moltorino or Chatterino settings "
+                    "into Flockorino?\n\nClose those apps first. Their "
+                    "files are not changed.")) == QMessageBox::Yes &&
+            !Paths::importLegacyData(legacy, target))
+        {
+            QMessageBox::warning(
+                nullptr, QStringLiteral("Flockorino"),
+                QStringLiteral("Some settings could not be copied."));
+        }
+    }
+
     std::unique_ptr<Paths> paths;
 
     FileLogger logger;
@@ -229,7 +253,7 @@ int main(int argc, char **argv)
                 << pendingRestoreError;
             QMessageBox::warning(
                 nullptr, QStringLiteral("Settings restore failed"),
-                QStringLiteral("Moltorino could not finish the pending "
+                QStringLiteral("Flockorino could not finish the pending "
                                "restore safely.\n\n%1")
                     .arg(pendingRestoreError));
         }

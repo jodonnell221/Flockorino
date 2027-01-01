@@ -78,40 +78,46 @@ bool copyRecursively(const QString &sourcePath, const QString &destinationPath)
     return true;
 }
 
-void tryMigrateLinuxSettingsInto(const QString &destinationPath)
-{
-    const auto destinationSettings =
-        combinePath(destinationPath, "Settings/settings.json");
-    if (QFileInfo::exists(destinationSettings))
-    {
-        return;
-    }
 
-    std::vector<QString> candidatePaths;
-
-    if (qEnvironmentVariableIsSet("FLATPAK_ID"))
-    {
-        candidatePaths.emplace_back(
-            QDir::homePath() +
-            "/.var/app/com.chatterino.chatterino/data/chatterino");
-    }
-
-    candidatePaths.emplace_back(QDir::homePath() + "/.local/share/chatterino");
-
-    for (const auto &candidatePath : candidatePaths)
-    {
-        const auto candidateSettings =
-            combinePath(candidatePath, "Settings/settings.json");
-        if (!QFileInfo::exists(candidateSettings))
-        {
-            continue;
-        }
-
-        copyRecursively(candidatePath, destinationPath);
-        return;
-    }
 }
 
+QString Paths::flockorinoRootDirectory()
+{
+    const auto data =
+        QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    if (data.isEmpty())
+    {
+        return {};
+    }
+    return QFileInfo(data).dir().filePath("Flockorino");
+}
+
+QString Paths::legacyRootDirectory()
+{
+    auto path =
+        QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+#ifdef Q_OS_WIN
+    if (!path.isEmpty())
+    {
+        path.replace("chatterino", "Chatterino");
+        path += "2";
+    }
+#endif
+    return path;
+}
+
+bool Paths::importLegacyData(const QString &from, const QString &to)
+{
+    bool ok = true;
+    for (const auto *name : {"Themes", "Settings"})
+    {
+        const auto source = combinePath(from, name);
+        if (QFileInfo(source).isDir())
+        {
+            ok = copyRecursively(source, combinePath(to, name)) && ok;
+        }
+    }
+    return ok;
 }
 
 Paths::Paths()
@@ -230,23 +236,12 @@ void Paths::initRootDirectory(const Modes &modes)
             return QCoreApplication::applicationDirPath();
         }
 
-        QString path =
-            QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+        QString path = Paths::flockorinoRootDirectory();
         if (path.isEmpty())
         {
-            throw std::runtime_error("Could not create directory \""s +
-                                     path.toStdString() + "\"");
+            throw std::runtime_error("Could not find the app data directory");
         }
 
-#ifdef Q_OS_LINUX
-        tryMigrateLinuxSettingsInto(path);
-#endif
-
-#ifdef Q_OS_WIN
-        path.replace("chatterino", "Chatterino");
-
-        path += "2";
-#endif
         return path;
     }();
 }

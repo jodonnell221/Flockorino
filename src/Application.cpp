@@ -326,9 +326,8 @@ void Application::initialize(Settings &settings, const Modes &modes,
     this->streamerMode->start();
 
     getMoltorinoPresence()->init();
-    getMoltorinoUpdater()->init(!this->args_.isFramelessEmbed &&
-                                !modes.isPortable &&
-                                !modes.isExternallyPackaged);
+    // Flockorino has no update service. Moltorino's would install Moltorino.
+    getMoltorinoUpdater()->init(false);
 
     {
         auto &s = *getSettings();

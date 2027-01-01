@@ -83,7 +83,7 @@ QString windowsStartupCommand(const QString &exePath)
 
 void repairStartupRegistration(QSettings &settings, const QString &exePath)
 {
-    const auto command = settings.value("Chatterino").toString();
+    const auto command = settings.value("Flockorino").toString();
     const auto arguments = QProcess::splitCommand(command);
     const QFileInfo executable(exePath);
     const auto replacement = windowsStartupCommand(exePath);
@@ -102,7 +102,7 @@ void repairStartupRegistration(QSettings &settings, const QString &exePath)
     {
         return;
     }
-    settings.setValue("Chatterino", replacement);
+    settings.setValue("Flockorino", replacement);
 }
 
 }
@@ -123,7 +123,7 @@ bool isRegisteredForStartup()
 {
     QSettings settings(RUN_KEY, QSettings::NativeFormat);
 
-    return !settings.value("Chatterino").toString().isEmpty();
+    return !settings.value("Flockorino").toString().isEmpty();
 }
 
 void setRegisteredForStartup(bool isRegistered)
@@ -138,13 +138,13 @@ void setRegisteredForStartup(bool isRegistered)
 
     if (isRegistered)
     {
-        settings.setValue("Chatterino",
+        settings.setValue("Flockorino",
                           detail::windowsStartupCommand(
                               QCoreApplication::applicationFilePath()));
     }
     else
     {
-        settings.remove("Chatterino");
+        settings.remove("Flockorino");
     }
 }
 

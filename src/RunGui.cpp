@@ -71,7 +71,7 @@ QString guiActivationServerName(const Paths &paths)
 #endif
     const auto hash =
         QCryptographicHash::hash(identity, QCryptographicHash::Sha256);
-    return QStringLiteral("moltorino-gui-activate-%1")
+    return QStringLiteral("flockorino-gui-activate-%1")
         .arg(QString::fromLatin1(hash.toHex().left(24)));
 }
 
@@ -132,7 +132,7 @@ std::unique_ptr<QLocalServer> createGuiActivationServer(const Paths &paths)
             if (!server->listen(serverName))
             {
                 qCWarning(chatterinoApp)
-                    << "Failed to listen for Moltorino activation requests:"
+                    << "Failed to listen for Flockorino activation requests:"
                     << server->errorString();
                 return nullptr;
             }
@@ -140,7 +140,7 @@ std::unique_ptr<QLocalServer> createGuiActivationServer(const Paths &paths)
         else
         {
             qCDebug(chatterinoApp)
-                << "Moltorino activation server already exists.";
+                << "Flockorino activation server already exists.";
             return nullptr;
         }
     }

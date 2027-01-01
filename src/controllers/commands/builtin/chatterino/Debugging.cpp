@@ -332,7 +332,7 @@ QString relaunchWithConsole(const CommandContext &ctx)
     bool success = restartChatterino(env);
     if (!success)
     {
-        ctx.channel->addSystemMessage("Could not restart Moltorino.");
+        ctx.channel->addSystemMessage("Could not restart Flockorino.");
     }
 
     return {};
@@ -412,7 +412,7 @@ QString relaunchWithLogfile(const CommandContext &ctx)
     bool success = restartChatterino(env);
     if (!success)
     {
-        ctx.channel->addSystemMessage("Could not restart Moltorino.");
+        ctx.channel->addSystemMessage("Could not restart Flockorino.");
     }
 
     return {};
