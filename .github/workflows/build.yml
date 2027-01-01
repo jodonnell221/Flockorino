@@ -135,7 +135,9 @@ jobs:
       matrix:
         include:
           # Windows
-          - os: windows-latest
+          # windows-2022: the conan libwebm package does not build with the
+          # newer compiler on windows-latest.
+          - os: windows-2022
             qt-version: 6.9.3
             force-lto: true
             skip-artifact: false
