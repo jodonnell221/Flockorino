@@ -235,6 +235,12 @@ jobs:
           cp .CI/conan_hook_libwebm.py "$(conan config home)/extensions/hooks/hook_libwebm.py"
         shell: bash
 
+      # libvpx assembles with yasm from inside MSBuild, which does not see the
+      # conan tool package.
+      - name: Install yasm (Windows x64)
+        if: startsWith(matrix.os, 'windows') && env.C2_ARCH != 'arm'
+        run: choco install yasm -y --no-progress
+
       - name: Install dependencies (Windows)
         if: startsWith(matrix.os, 'windows')
         run: |
