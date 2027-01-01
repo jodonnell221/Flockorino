@@ -1,0 +1,59 @@
+name: Windows check
+# Scans a finished Windows build with Defender and runs it on a throwaway machine.
+on:
+  push:
+    branches: [flockorino-windows-check]
+permissions:
+  actions: read
+  contents: read
+env:
+  BUILD_RUN: "53080644375"
+jobs:
+  check:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download the build
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir /c/check && cd /c/check
+          gh run download "$BUILD_RUN" -R "$GITHUB_REPOSITORY" -n chatterino-windows-x86-64-Qt-6.9.3.zip -D dl
+          sha256sum dl/*.zip
+          7z x dl/*.zip -oapp > /dev/null
+          find app | wc -l
+          sha256sum app/Chatterino2/Flockorino.exe
+      - name: Defender scan
+        shell: pwsh
+        run: |
+          $mp = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe"
+          Set-Service WinDefend -StartupType Automatic -ErrorAction Continue
+          Start-Service WinDefend -ErrorAction Continue
+          Set-MpPreference -ExclusionPath @() -ErrorAction Continue
+          (Get-MpPreference).ExclusionPath | ForEach-Object { Remove-MpPreference -ExclusionPath $_ }
+          & $mp -SignatureUpdate
+          Get-MpComputerStatus | Format-List AMServiceEnabled,AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureVersion,AntivirusSignatureLastUpdated
+          # Control: the scanner must flag the standard harmless EICAR test file
+          mkdir C:\control | Out-Null
+          $e = 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-' + 'ANTIVIRUS-TEST-FILE!$H+H*'
+          [IO.File]::WriteAllText('C:\control\eicar.com', $e)
+          & $mp -Scan -ScanType 3 -File C:\control -DisableRemediation
+          echo "CONTROL exit $LASTEXITCODE (2 = detected)"
+          & $mp -Scan -ScanType 3 -File C:\check -DisableRemediation
+          echo "FLOCKORINO exit $LASTEXITCODE (0 = clean)"
+          $global:LASTEXITCODE = 0
+      - name: Run it
+        shell: bash
+        run: |
+          pip install -q pyautogui pillow psutil
+          python .CI/windows-check/run.py
+      - name: Defender after running
+        if: always()
+        shell: pwsh
+        run: |
+          & "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File "$env:APPDATA\Flockorino" -DisableRemediation
+          echo "DATA FOLDER exit $LASTEXITCODE (0 = clean)"
+          Get-MpThreatDetection | Format-List Resources,InitialDetectionTime
+          $global:LASTEXITCODE = 0
