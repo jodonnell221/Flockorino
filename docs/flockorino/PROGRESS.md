@@ -10,7 +10,7 @@ Base: EEVA-inc/Moltorino `5af39aa5` (tag `flockorino-baseline`). `chatterino7` s
 - [x] 4 Detection and name matching
 - [x] 5 Artwork loading and caching
 - [x] 6 Expandable preview UI
-- [ ] 7 Settings, final testing, Opus review
+- [ ] 7 Settings, final testing (done), Opus review (pending)
 
 ## Decisions
 - Own data folder `Flockorino`, credential prefix and autostart entry. First plain launch offers to copy Settings and Themes from Moltorino/Chatterino.
@@ -31,14 +31,15 @@ Base: EEVA-inc/Moltorino `5af39aa5` (tag `flockorino-baseline`). `chatterino7` s
 - Stage 2 result: same 120 pass and same 6 fail.
 
 ## Outstanding
-- Windows build is unverified. It comes from GitHub Actions (`Build` workflow).
+- Windows x64 builds in GitHub Actions (`Build` workflow). The macOS and Ubuntu Docker jobs fail in dependency setup and
+  linking (Homebrew install script; `boost::charconv` link error) and have not been fixed.
 - Settings import prompt is untested with a real profile.
 - New tests should go in their own target, since upstream's test binary does not build as it is.
 
 ## Card catalog
 - `resources/adaptcards/catalog.json`: 429 cards. Add more with `tools/flockorino/import_cards.py --user NAME`.
 - Incomplete: some checklist cards (e.g. Chug Jug) are not in it yet and rely on the collection-page lookup (Stage 5).
-- Tests: `ninja flockorino-adaptcards-test` (15 pass).
+- Tests: `ninja flockorino-adaptcards-test` (16 pass).
 - Unknown names: `CardArtService` reads the player's collection page, keeps only cards with real art and saves them in
   `<misc>/AdaptCards/learned.json`. A card the player has already sold will not be there.
 - Art loads through the app's `Image` class (async, shared, disk cache). The live lookup was checked on screen.

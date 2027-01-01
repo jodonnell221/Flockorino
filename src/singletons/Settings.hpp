@@ -1066,6 +1066,8 @@ public:
     BoolSetting similarityEnabled = {"/similarity/similarityEnabled", false};
     BoolSetting colorSimilarDisabled = {"/similarity/colorSimilarDisabled",
                                         true};
+    BoolSetting showCardPreviews = {"/flockorino/showAdaptCardPreviews", true};
+
     BoolSetting hideSimilar = {"/similarity/hideSimilar", false};
     BoolSetting hideSimilarBySameUser = {"/similarity/hideSimilarBySameUser",
                                          true};

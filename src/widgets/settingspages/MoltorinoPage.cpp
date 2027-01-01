@@ -998,6 +998,13 @@ MoltorinoPage::MoltorinoPage()
 
     auto &s = *getSettings();
 
+    view->addTitle("Adapt Card Game");
+    SettingWidget::checkbox("Show Adapt Card Game card previews",
+                            s.showCardPreviews)
+        ->setTooltip("Add an arrow to PotatBotat's card replies that shows "
+                     "the card art.")
+        ->addTo(*view);
+
     view->addTitle("Authentication");
     view->addDescription(
         "Sign in to use Flockorino features such as pins, polls, predictions, "

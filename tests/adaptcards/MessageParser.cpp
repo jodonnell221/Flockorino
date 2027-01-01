@@ -113,3 +113,15 @@ TEST(AdaptMessageParser, unrelatedRepliesHaveNoCards)
         EXPECT_FALSE(parse(text)) << text.toStdString();
     }
 }
+
+TEST(AdaptMessageParser, overlappingNamesStayApart)
+{
+    EXPECT_EQ(names(u"✦ P1 · 📦 WHALE · Player_1 → Ken Griffey Jr. Rookie "
+                    u"[E · $1+] · Ken Griffey Jr. Holo [E · $1+]"_qs),
+              (QStringList{"Ken Griffey Jr. Rookie", "Ken Griffey Jr. Holo"}));
+    const auto message = parse(
+        u"✦ P1 · 📦 WHALE · Player_1 → Ken Griffey Jr. Rookie [E · $1+]"_qs);
+    ASSERT_EQ(message->mentions.size(), 1);
+    ASSERT_EQ(message->mentions[0].cards.size(), 1);
+    EXPECT_EQ(message->mentions[0].cards[0].name, "Ken Griffey Jr. Rookie");
+}

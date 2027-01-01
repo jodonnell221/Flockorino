@@ -6214,7 +6214,7 @@ MessageLayoutContext ChannelView::makeLayoutContext(const Message &message,
             message.autoModReview != nullptr && isAutoModReviewChannel &&
             message.autoModReview->key == this->autoModReviewSelectedKey_,
         .autoModReviewChannel = isAutoModReviewChannel,
-        .showCardPreview = true,
+        .showCardPreview = getSettings()->showCardPreviews,
         .cardPreviewExpanded = this->expandedCards_.contains(message),
         .preferences = &this->messagePreferences_,
     };
