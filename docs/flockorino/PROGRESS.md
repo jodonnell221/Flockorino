@@ -8,7 +8,7 @@ Base: EEVA-inc/Moltorino `5af39aa5` (tag `flockorino-baseline`). `chatterino7` s
 - [x] 2 Git and branding
 - [x] 3 Card catalog
 - [x] 4 Detection and name matching
-- [ ] 5 Artwork loading and caching
+- [x] 5 Artwork loading and caching
 - [ ] 6 Expandable preview UI
 - [ ] 7 Settings, final testing, Opus review
 
@@ -38,4 +38,7 @@ Base: EEVA-inc/Moltorino `5af39aa5` (tag `flockorino-baseline`). `chatterino7` s
 ## Card catalog
 - `resources/adaptcards/catalog.json`: 426 cards. Add more with `tools/flockorino/import_cards.py --user NAME`.
 - Incomplete: some checklist cards (e.g. Chug Jug) are not in it yet and rely on the collection-page lookup (Stage 5).
-- Tests: `ninja flockorino-adaptcards-test` (13 pass).
+- Tests: `ninja flockorino-adaptcards-test` (15 pass).
+- Unknown names: `CardArtService` reads the player's collection page, keeps only cards with real art and saves them in
+  `<misc>/AdaptCards/learned.json`. A card the player has already sold will not be there.
+- Art loads through the app's `Image` class (async, shared, disk cache). The live lookup is untested until the UI calls it.

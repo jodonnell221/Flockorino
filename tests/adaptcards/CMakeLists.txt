@@ -2,6 +2,8 @@
 # sources.
 add_executable(flockorino-adaptcards-test
     CardCatalog.cpp
+    CollectorPage.cpp
+    ${PROJECT_SOURCE_DIR}/src/providers/adaptcards/CollectorPage.cpp
     MessageParser.cpp
     ${PROJECT_SOURCE_DIR}/src/providers/adaptcards/MessageParser.cpp
     ${PROJECT_SOURCE_DIR}/src/providers/adaptcards/CardCatalog.cpp
