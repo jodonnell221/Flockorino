@@ -2,6 +2,8 @@
 # sources.
 add_executable(flockorino-adaptcards-test
     CardCatalog.cpp
+    MessageParser.cpp
+    ${PROJECT_SOURCE_DIR}/src/providers/adaptcards/MessageParser.cpp
     ${PROJECT_SOURCE_DIR}/src/providers/adaptcards/CardCatalog.cpp
 )
 target_include_directories(flockorino-adaptcards-test

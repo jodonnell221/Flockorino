@@ -440,6 +440,8 @@ set(SOURCE_FILES
 
         providers/adaptcards/CardCatalog.cpp
         providers/adaptcards/CardCatalog.hpp
+        providers/adaptcards/MessageParser.cpp
+        providers/adaptcards/MessageParser.hpp
 
         providers/badgehq/BadgeHQBadges.cpp
         providers/badgehq/BadgeHQBadges.hpp
