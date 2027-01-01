@@ -4,13 +4,13 @@
 
 #pragma once
 
-#include "providers/adaptcards/CardPreview.hpp"
 #include "common/Common.hpp"
 #include "common/FlagsEnum.hpp"
 #include "messages/layouts/MessageLayoutContext.hpp"
 #include "messages/LimitedQueue.hpp"
 #include "messages/MessageFlag.hpp"
 #include "messages/Selection.hpp"
+#include "providers/adaptcards/CardPreview.hpp"
 #include "util/ThreadGuard.hpp"
 #include "widgets/BaseWidget.hpp"
 #include "widgets/TooltipWidget.hpp"

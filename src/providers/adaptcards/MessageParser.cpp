@@ -73,7 +73,7 @@ std::optional<GameMessage> parseGameMessage(QStringView senderLogin,
                                             QStringView rawText,
                                             const CardCatalog &catalog)
 {
-    if (senderLogin.compare(u"potatbotat", Qt::CaseInsensitive) != 0)
+    if (senderLogin.compare(BOT_LOGIN, Qt::CaseInsensitive) != 0)
     {
         return std::nullopt;
     }

@@ -11,8 +11,8 @@
 #include "messages/layouts/MessageLayoutElement.hpp"
 #include "messages/Message.hpp"
 #include "messages/MessageElement.hpp"
-#include "providers/adaptcards/CardPreview.hpp"
 #include "messages/Selection.hpp"
+#include "providers/adaptcards/CardPreview.hpp"
 #include "providers/colors/ColorProvider.hpp"
 #include "singletons/Settings.hpp"
 #include "singletons/StreamerMode.hpp"
@@ -267,6 +267,7 @@ void MessageLayout::actuallyLayout(const MessageLayoutContext &ctx)
     auto messageFlags = this->message_->flags;
 
     if (this->flags.has(MessageLayoutFlag::Expanded) ||
+        ctx.cardPreviewExpanded ||
         (ctx.flags.has(MessageElementFlag::ModeratorTools) &&
          !this->message_->flags.has(MessageFlag::Disabled)))
     {
@@ -296,6 +297,7 @@ void MessageLayout::actuallyLayout(const MessageLayoutContext &ctx)
         clientMarker = clientDetectionMarker(*this->message_, *ctx.preferences);
     }
     bool clientMarkerAdded = false;
+    bool anyElementShown = false;
 
     for (const auto &element : this->message_->elements)
     {
@@ -381,11 +383,12 @@ void MessageLayout::actuallyLayout(const MessageLayoutContext &ctx)
         }
 
         element->addToContainer(container, ctx);
+        anyElementShown = true;
     }
 
-    if (ctx.showCardPreview && !hideClientNonce &&
-        !this->connectionMessageHidden_ &&
-        !(hideModerated && this->message_->flags.has(MessageFlag::Disabled)))
+    // hidden messages, such as similar ones, must stay empty
+    if (ctx.showCardPreview && anyElementShown &&
+        adaptcards::CardPreview::isCandidate(*this->message_))
     {
         if (!this->cardPreview_)
         {

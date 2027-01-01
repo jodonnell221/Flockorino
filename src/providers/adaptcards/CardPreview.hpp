@@ -42,6 +42,9 @@ public:
     CardPreview(const CardPreview &) = delete;
     CardPreview &operator=(const CardPreview &) = delete;
 
+    /// A cheap check, so that other messages need no preview object
+    static bool isCandidate(const Message &message);
+
     /// @return the parsed message, or nullptr for any other message
     const GameMessage *game(const Message &message);
 

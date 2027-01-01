@@ -1,4 +1,11 @@
-<img src="resources/icon.png" alt="Moltorino" width="128">
+<img src="resources/icon.png" alt="Flockorino" width="128">
+
+Flockorino
+============
+
+Flockorino is a fork of [Moltorino](https://github.com/EEVA-inc/Moltorino) that shows card art for the Adapt Card Game. PotatBotat's card replies in Twitch chat get an arrow that opens the cards; click a card to see it large. Turn this off under Settings > Flockorino.
+
+Windows builds are attached to the `Build` runs in this repository's Actions tab. Flockorino does not update itself. Everything below comes from Moltorino's README, and its downloads install Moltorino.
 
 Moltorino
 ============

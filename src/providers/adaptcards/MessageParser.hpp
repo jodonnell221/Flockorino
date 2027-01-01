@@ -10,6 +10,9 @@
 
 namespace chatterino::adaptcards {
 
+/// The Twitch account that runs the game
+inline constexpr QStringView BOT_LOGIN = u"potatbotat";
+
 struct CardMention {
     /// The name as written in chat, without emoji, grade or serial number
     QString name;

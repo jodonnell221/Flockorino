@@ -27,9 +27,9 @@
 
 #include <QApplication>
 #include <QCommandLineParser>
+#include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QFileInfo>
 #include <QMessageBox>
 #include <QSaveFile>
 #include <QSslSocket>

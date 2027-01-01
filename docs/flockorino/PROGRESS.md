@@ -10,7 +10,7 @@ Base: EEVA-inc/Moltorino `5af39aa5` (tag `flockorino-baseline`). `chatterino7` s
 - [x] 4 Detection and name matching
 - [x] 5 Artwork loading and caching
 - [x] 6 Expandable preview UI
-- [ ] 7 Settings, final testing (done), Opus review (pending)
+- [x] 7 Settings, final testing, Opus review
 
 ## Decisions
 - Own data folder `Flockorino`, credential prefix and autostart entry. First plain launch offers to copy Settings and Themes from Moltorino/Chatterino.
@@ -43,3 +43,9 @@ Base: EEVA-inc/Moltorino `5af39aa5` (tag `flockorino-baseline`). `chatterino7` s
 - Unknown names: `CardArtService` reads the player's collection page, keeps only cards with real art and saves them in
   `<misc>/AdaptCards/learned.json`. A card the player has already sold will not be there.
 - Art loads through the app's `Image` class (async, shared, disk cache). The live lookup was checked on screen.
+
+## Opus review fixes
+- Messages hidden by other settings (similar, restricted, blocked term) no longer get an arrow on an empty line.
+- Opening cards also expands a message that the "collapse long messages" setting had cut off.
+- Only PotatBotat messages allocate preview state; expired collection pages are dropped from memory.
+- The large view reloads art that was unloaded while it was open. README describes Flockorino. Unneeded yasm CI step removed.

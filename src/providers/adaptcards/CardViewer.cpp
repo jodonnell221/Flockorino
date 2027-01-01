@@ -24,16 +24,15 @@ public:
         this->setWindowTitle("Card");
         this->resize(420, 580);
 
-        // repaint while the art is still loading
+        // the image does not say when it has loaded
         auto *timer = new QTimer(this);
-        QObject::connect(timer, &QTimer::timeout, this, [this, timer] {
-            if (this->art_->loaded() || this->art_->isEmpty())
+        QObject::connect(timer, &QTimer::timeout, this, [this] {
+            if (!this->artShown_)
             {
-                timer->stop();
+                this->update();
             }
-            this->update();
         });
-        timer->start(100);
+        timer->start(200);
     }
 
 protected:
@@ -43,7 +42,9 @@ protected:
         painter.setRenderHint(QPainter::SmoothPixmapTransform);
         painter.fillRect(this->rect(), getTheme()->window.background);
 
-        if (const auto pixmap = this->art_->pixmapOrLoad())
+        const auto pixmap = this->art_->pixmapOrLoad();
+        this->artShown_ = pixmap.has_value();
+        if (pixmap)
         {
             const auto size = pixmap->size().toSizeF().scaled(
                 this->size().toSizeF(), Qt::KeepAspectRatio);
@@ -61,6 +62,7 @@ protected:
 
 private:
     ImagePtr art_;
+    bool artShown_ = false;
 };
 
 }  // namespace

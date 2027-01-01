@@ -235,16 +235,6 @@ jobs:
           cp .CI/conan_hook_libwebm.py "$(conan config home)/extensions/hooks/hook_libwebm.py"
         shell: bash
 
-      # libvpx assembles with yasm from inside MSBuild, which does not see the
-      # conan tool package.
-      - name: Install yasm (Windows x64)
-        if: startsWith(matrix.os, 'windows') && env.C2_ARCH != 'arm'
-        shell: bash
-        run: |
-          choco install yasm -y --no-progress
-          # MSBuild drops the Chocolatey PATH entry but keeps the compiler's.
-          cp /c/ProgramData/chocolatey/lib/yasm/tools/yasm.exe "$(dirname "$(command -v cl)")/"
-
       - name: Install dependencies (Windows)
         if: startsWith(matrix.os, 'windows')
         run: |
@@ -305,7 +295,6 @@ jobs:
         with:
           name: chatterino-windows-${{ env.C2_ARCH }}-Qt-${{ matrix.qt-version }}.zip
           path: build/chatterino-windows-${{ env.C2_ARCH }}-Qt-${{ matrix.qt-version }}.zip
-
 
       # MACOS
       - name: Install dependencies (MacOS)

@@ -255,12 +255,18 @@ bool ExpandedMessages::toggle(const std::shared_ptr<const Message> &message)
 CardPreview::CardPreview() = default;
 CardPreview::~CardPreview() = default;
 
+bool CardPreview::isCandidate(const Message &message)
+{
+    return message.platform == MessagePlatform::AnyOrTwitch &&
+           message.loginName.compare(BOT_LOGIN, Qt::CaseInsensitive) == 0;
+}
+
 const GameMessage *CardPreview::game(const Message &message)
 {
     if (!this->parsed_)
     {
         this->parsed_ = true;
-        if (message.platform == MessagePlatform::AnyOrTwitch)
+        if (CardPreview::isCandidate(message))
         {
             this->game_ = parseGameMessage(
                 message.loginName, message.messageText,

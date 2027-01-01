@@ -78,7 +78,6 @@ bool copyRecursively(const QString &sourcePath, const QString &destinationPath)
     return true;
 }
 
-
 }
 
 QString Paths::flockorinoRootDirectory()

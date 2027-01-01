@@ -105,15 +105,19 @@ void CardArtService::resolve(const QString &player, const QStringList &names,
         });
     };
 
+    const auto now = QDateTime::currentDateTimeUtc();
+    this->collections_.removeIf([&](const auto &it) {
+        return !it->pending &&
+               it->fetched.secsTo(now) >= COLLECTION_LIFETIME_SECONDS;
+    });
+
     auto &collection = this->collections_[player];
     if (collection.pending)
     {
         collection.waiting.emplace_back(std::move(finish));
         return;
     }
-    if (collection.fetched.isValid() &&
-        collection.fetched.secsTo(QDateTime::currentDateTimeUtc()) <
-            COLLECTION_LIFETIME_SECONDS)
+    if (collection.fetched.isValid())
     {
         finish();
         return;
