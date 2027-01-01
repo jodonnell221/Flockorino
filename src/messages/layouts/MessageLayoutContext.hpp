@@ -139,6 +139,9 @@ struct MessageLayoutContext {
 
     bool autoModReviewExpanded = false;
     bool autoModReviewChannel = false;
+    /// Views that support card previews set this
+    bool showCardPreview = false;
+    bool cardPreviewExpanded = false;
     const MessagePreferences *preferences = nullptr;
 
     bool showHighlights() const

@@ -34,6 +34,8 @@ public:
         ViewThread,
         JumpToMessage,
         AcknowledgeChatWarning,
+        ToggleCardPreview,
+        ViewCard,
     };
 
     Link();

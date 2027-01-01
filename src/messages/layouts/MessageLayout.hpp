@@ -25,6 +25,11 @@ class MessageLayoutElement;
 struct MessagePaintContext;
 struct MessageLayoutContext;
 
+namespace adaptcards {
+class CardPreview;
+struct GameMessage;
+}  // namespace adaptcards
+
 enum class MessageElementFlag : int64_t;
 using MessageElementFlags = FlagsEnum<MessageElementFlag>;
 
@@ -56,6 +61,9 @@ public:
 
     MessageLayout(MessageLayout &&) = delete;
     MessageLayout &operator=(MessageLayout &&) = delete;
+
+    /// The card game reply this layout previews, or nullptr
+    const adaptcards::GameMessage *cardGame() const;
 
     const Message *getMessage();
     const MessagePtr &getMessagePtr() const;
@@ -104,6 +112,8 @@ private:
     QPixmap *ensureBuffer(QPainter &painter, qreal width, bool clear);
 
     const MessagePtr message_;
+    // before container_, which holds layout elements referring into it
+    std::unique_ptr<adaptcards::CardPreview> cardPreview_;
     std::unique_ptr<MessageLayoutContainer> container_;
     std::unique_ptr<QPixmap> buffer_;
     bool bufferValid_ = false;
@@ -122,6 +132,8 @@ private:
     float badgeScale_ = -1.F;
     bool centerBadges_ = false;
     bool autoModReviewExpanded_ = false;
+    bool showCardPreview_ = false;
+    bool cardPreviewExpanded_ = false;
     bool showHighlights_ = true;
     bool connectionMessageHidden_ = false;
     int connectionMessageHideDelay_ = -1;

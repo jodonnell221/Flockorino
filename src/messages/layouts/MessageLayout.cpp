@@ -11,6 +11,7 @@
 #include "messages/layouts/MessageLayoutElement.hpp"
 #include "messages/Message.hpp"
 #include "messages/MessageElement.hpp"
+#include "providers/adaptcards/CardPreview.hpp"
 #include "messages/Selection.hpp"
 #include "providers/colors/ColorProvider.hpp"
 #include "singletons/Settings.hpp"
@@ -184,6 +185,15 @@ bool MessageLayout::layoutImpl(const MessageLayoutContext &ctx,
     {
         this->flags.set(MessageLayoutFlag::AutoModReviewChannel,
                         ctx.autoModReviewChannel);
+        this->flags.set(MessageLayoutFlag::RequiresBufferUpdate);
+        layoutRequired = true;
+    }
+
+    if (this->showCardPreview_ != ctx.showCardPreview ||
+        this->cardPreviewExpanded_ != ctx.cardPreviewExpanded)
+    {
+        this->showCardPreview_ = ctx.showCardPreview;
+        this->cardPreviewExpanded_ = ctx.cardPreviewExpanded;
         this->flags.set(MessageLayoutFlag::RequiresBufferUpdate);
         layoutRequired = true;
     }
@@ -373,6 +383,17 @@ void MessageLayout::actuallyLayout(const MessageLayoutContext &ctx)
         element->addToContainer(container, ctx);
     }
 
+    if (ctx.showCardPreview && !hideClientNonce &&
+        !this->connectionMessageHidden_ &&
+        !(hideModerated && this->message_->flags.has(MessageFlag::Disabled)))
+    {
+        if (!this->cardPreview_)
+        {
+            this->cardPreview_ = std::make_unique<adaptcards::CardPreview>();
+        }
+        this->cardPreview_->addToContainer(*this->message_, container, ctx);
+    }
+
     if (this->height_ != container.getHeight())
     {
         this->deleteBuffer();
@@ -393,6 +414,12 @@ void MessageLayout::actuallyLayout(const MessageLayoutContext &ctx)
     {
         this->flags.set(MessageLayoutFlag::Collapsed);
     }
+}
+
+const adaptcards::GameMessage *MessageLayout::cardGame() const
+{
+    return this->cardPreview_ ? this->cardPreview_->game(*this->message_)
+                              : nullptr;
 }
 
 bool MessageLayout::connectionMessageExpired(int delay) const

@@ -440,6 +440,10 @@ set(SOURCE_FILES
 
         providers/adaptcards/CardCatalog.cpp
         providers/adaptcards/CardCatalog.hpp
+        providers/adaptcards/CardPreview.cpp
+        providers/adaptcards/CardPreview.hpp
+        providers/adaptcards/CardViewer.cpp
+        providers/adaptcards/CardViewer.hpp
         providers/adaptcards/CardArtService.cpp
         providers/adaptcards/CardArtService.hpp
         providers/adaptcards/CollectorPage.cpp

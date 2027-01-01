@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include "providers/adaptcards/CardPreview.hpp"
 #include "common/Common.hpp"
 #include "common/FlagsEnum.hpp"
 #include "messages/layouts/MessageLayoutContext.hpp"
@@ -356,6 +357,7 @@ protected:
     void showEvent(QShowEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
 
+    void toggleCardPreview(const MessageLayoutPtr &layout);
     void handleLinkClick(QMouseEvent *event, const Link &link,
                          MessageLayout *layout);
 
@@ -602,6 +604,8 @@ private:
     MessagePtr virtualizedScrollAnchor_;
     MessagePtr virtualizedLastReadMessage_;
     std::vector<MessagePtr> virtualizedExpandedMessages_;
+
+    adaptcards::ExpandedMessages expandedCards_;
 
     std::vector<size_t> virtualizedAlternateBreaksFromBottom_;
 

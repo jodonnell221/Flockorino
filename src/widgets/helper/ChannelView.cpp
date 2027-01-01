@@ -27,6 +27,9 @@
 #include "messages/MessageBuilder.hpp"
 #include "messages/MessageElement.hpp"
 #include "messages/MessageThread.hpp"
+#include "providers/adaptcards/CardArtService.hpp"
+#include "providers/adaptcards/CardViewer.hpp"
+#include "providers/adaptcards/MessageParser.hpp"
 #include "providers/colors/ColorProvider.hpp"
 #include "providers/emoji/Emojis.hpp"
 #include "providers/kick/KickAccount.hpp"
@@ -6211,6 +6214,8 @@ MessageLayoutContext ChannelView::makeLayoutContext(const Message &message,
             message.autoModReview != nullptr && isAutoModReviewChannel &&
             message.autoModReview->key == this->autoModReviewSelectedKey_,
         .autoModReviewChannel = isAutoModReviewChannel,
+        .showCardPreview = true,
+        .cardPreviewExpanded = this->expandedCards_.contains(message),
         .preferences = &this->messagePreferences_,
     };
 }
@@ -7136,6 +7141,16 @@ void ChannelView::handleMouseClick(QMouseEvent *event,
             }
 
             const auto link = hoveredElement->getLink();
+            if (link.type == Link::ToggleCardPreview)
+            {
+                this->toggleCardPreview(layout);
+                return;
+            }
+            if (link.type == Link::ViewCard)
+            {
+                adaptcards::showCardViewer(link.value, this);
+                return;
+            }
             this->elementClicked.invoke(hoveredElement, event->modifiers());
             if (!getSettings()->linksDoubleClickOnly)
             {
@@ -8374,6 +8389,28 @@ bool ChannelView::mayContainMessage(const MessagePtr &message)
         default:
             return true;  // unreachable
     }
+}
+
+void ChannelView::toggleCardPreview(const MessageLayoutPtr &layout)
+{
+    if (this->expandedCards_.toggle(layout->getMessagePtr()))
+    {
+        if (const auto *game = layout->cardGame())
+        {
+            QStringList names;
+            for (const auto &mention : game->mentions)
+            {
+                names.append(mention.name);
+            }
+            adaptcards::CardArtService::instance().resolve(
+                game->player, names, this, [this, layout] {
+                    layout->flags.set(MessageLayoutFlag::RequiresLayout);
+                    this->queueLayout();
+                });
+        }
+    }
+    layout->flags.set(MessageLayoutFlag::RequiresLayout);
+    this->queueLayout();
 }
 
 void ChannelView::handleLinkClick(QMouseEvent *event, const Link &link,
